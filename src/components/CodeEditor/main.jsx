@@ -1,7 +1,7 @@
-
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import buildJs, { getJsRenderer, setJsRenderer } from '../../lib/JSCodeBuilder';
+import useUnsavedWarning from "../../lib/useUnsavedWarning";
 import {
   bundleProjectFiles,
   getStarterContent,
@@ -124,7 +124,6 @@ export default function CodeEditor({ project, setProject, currentUserId, openHel
   const [shaderBufferOptions, setShaderBufferOptions] = useState(
     () => project?.code?.shaderBufferOptions ?? {},
   );
-  const [shaderPaused, setShaderPaused] = useState(false);
 
   const jsRenderer = projectType === 'js' ? getJsRenderer(editedSource) : 'p5';
   const shaderFiles = useMemo(
@@ -169,6 +168,12 @@ export default function CodeEditor({ project, setProject, currentUserId, openHel
       ),
   }), [canvasHeight, canvasWidth, editedSource, editorTitle, files, isShaderMode, liveShaderProjectFiles, projectType, safePreviewEntry]);
 
+  // null means "take a fresh snapshot of the saved code on the next render"
+  const snapshot = JSON.stringify([editedSource, files, shaderBufferOptions]);
+  const [savedSnapshot, setSavedSnapshot] = useState(snapshot);
+  if (savedSnapshot === null) setSavedSnapshot(snapshot);
+  useUnsavedWarning(savedSnapshot !== null && snapshot !== savedSnapshot);
+
   // Keep local editor state in step with the `project` prop. This runs during render
   // (React's "adjusting state when a prop changes" pattern) instead of in an effect, so
   // the editor never paints one frame of stale files.
@@ -192,7 +197,7 @@ export default function CodeEditor({ project, setProject, currentUserId, openHel
     const switchedProject = syncedProject.key !== projectKey;
     setSyncedProject({ key: projectKey, code: project?.code, type: projectType });
     setShaderBufferOptions(project?.code?.shaderBufferOptions ?? {});
-    setShaderPaused(false);
+    setSavedSnapshot(null);
 
     if (projectType === 'js') {
       setEditedSource(getJsSource(project?.code));
@@ -353,7 +358,8 @@ export default function CodeEditor({ project, setProject, currentUserId, openHel
       shaderBufferOptions: isShaderMode ? shaderBufferOptions : undefined,
       entryFile,
 
-      setSavingProject, setSaveProjectError, setSaveProjectStatus, setProject, editorReady, uploadThumbnail: uploadDataUrl, navigate, setEditorTitle,
+      setSavingProject, setSaveProjectError, setSaveProjectStatus, setProject, editorReady, uploadThumbnail: uploadDataUrl, setEditorTitle,
+      navigate: path => navigate(path, { state: { saved: true } }),
     });
   }
 
@@ -388,8 +394,6 @@ export default function CodeEditor({ project, setProject, currentUserId, openHel
           shaderAssets: isShaderMode ? SHADER_ASSETS : [],
           shaderBufferOptions,
           setShaderBufferOptions,
-          shaderPaused,
-          setShaderPaused,
           defaultShaderBufferOptions: DEFAULT_SHADER_BUFFER_OPTIONS,
           setActiveFileName,
           updateFileContent,

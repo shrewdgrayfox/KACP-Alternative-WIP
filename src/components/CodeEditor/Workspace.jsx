@@ -6,7 +6,7 @@ import { html as htmlLang } from '@codemirror/lang-html';
 import { javascript } from '@codemirror/lang-javascript';
 import {glsl as glslLang} from 'codemirror-lang-glsl';
 import FullscreenButton from './Buttons/FullscreenButton';
-import { getFileExtension, getFileKindLabel } from '../../lib/projectFiles';
+import { getFileExtension } from '../../lib/projectFiles';
 import useEditorTheme from '../../lib/useEditorTheme';
 
 // Picks the CodeMirror language support for a file. Unknown types (txt, md, csv, ...)
@@ -64,8 +64,6 @@ export default function Workspace({ type, data }) {
     shaderBufferOptions = {},
     setShaderBufferOptions,
     defaultShaderBufferOptions,
-    shaderPaused = false,
-    setShaderPaused,
   } = data;
 
   const editorTheme = useEditorTheme();
@@ -308,15 +306,13 @@ export default function Workspace({ type, data }) {
         {!isJsMode && (
           <div className="file-tabs-wrapper">
             <div className="file-tabs-bar" role="tablist" aria-label={type === 'shader' ? 'Shader passes' : 'Project files'}>
-              {visibleFiles.map(file => {
+              {visibleFiles.map((file, tabIndex) => {
                 const isActive = file.name === activeFile?.name;
                 const isEntry = file.name.toLowerCase() === entryFile.toLowerCase();
                 const isLocked = lockedFileNames.has(file.name.toLowerCase());
                 const isShaderBuffer = type === 'shader'
                   && file.name.toLowerCase().endsWith('.glsl')
                   && file.name.toLowerCase() !== 'image.glsl';
-                const kind = getFileKindLabel(file.name);
-                const extClass = `file-kind-${kind.toLowerCase()}`;
 
                 if (renamingFile === file.name) {
                   return (
@@ -395,7 +391,7 @@ export default function Workspace({ type, data }) {
                         if (!isEntry && !isLocked && editorReady) startRename(file.name);
                       }}
                     >
-                      <span className={`file-tab-dot ${extClass}`} aria-hidden="true" />
+                      <span className={`file-tab-dot file-tab-dot-color-${tabIndex % 8}`} aria-hidden="true" />
                       <span className="file-tab-name">{file.name}</span>
                     </button>
                     {!isEntry && !isLocked && editorReady && (
@@ -800,36 +796,6 @@ export default function Workspace({ type, data }) {
       <section className="workspace-panel preview-panel" aria-label="Preview">
         <div className="panel-heading">
           <div className="panel-title">{type === 'shader' ? 'Shader preview' : 'Preview'}</div>
-          {type === 'shader' && (
-            <div className="shader-playback-controls">
-              <button
-                type="button"
-                className="shader-control-button"
-                aria-label={shaderPaused ? 'Play shader' : 'Pause shader'}
-                title={shaderPaused ? 'Play shader' : 'Pause shader'}
-                onClick={() => setShaderPaused(paused => !paused)}
-                disabled={!editorReady}
-              >
-                {shaderPaused ? 'Play' : 'Pause'}
-              </button>
-              <button
-                type="button"
-                className="shader-control-button"
-                aria-label="Reset shader without recompiling"
-                title="Reset animation and buffers without recompiling"
-                onClick={() => {
-                  try {
-                    previewRef.current?.resetShader();
-                  } catch (error) {
-                    setSaveProjectError(error instanceof Error ? error.message : String(error));
-                  }
-                }}
-                disabled={!editorReady}
-              >
-                Reset
-              </button>
-            </div>
-          )}
           {type === 'html' && (
             <FullscreenButton
               onClick={() => {
@@ -854,7 +820,6 @@ export default function Workspace({ type, data }) {
             viewportWidth={canvasWidth}
             viewportHeight={canvasHeight}
             shaderBufferOptions={type === 'shader' ? shaderBufferOptions : undefined}
-            shaderPaused={type === 'shader' ? shaderPaused : false}
           />
         </div>
       </section>

@@ -29,10 +29,17 @@
 
 .project-action-right .project-reload-action,
 .project-action-right .project-save-action {
-  height: 40px;
-  min-height: 40px;
   margin: 0;
   padding: 8px 14px;
   box-sizing: border-box;
 }
 
+.project-action-right .project-reload-action {
+  height: 44px;
+  min-height: 44px;
+}
+
+.project-action-right .project-save-action {
+  height: 44px;
+  min-height: 44px;
+}

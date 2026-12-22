@@ -1,55 +1,69 @@
+
+
+/* 
+
+Arrow needs to go through and organize these + delete some. 
+Don't add new ones if you can't help it
+
+*/
+
+
 :root {
   font-family: 'Segoe UI', Arial, sans-serif;
-  color: #092328;
-  background: #f4f8f5;
+  color: #1f2328;
+  background: #f6f8fa;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --radius: 9px;
-  --bigger-radius: 18px;
+  --radius: 6px;
+  --bigger-radius: 12px;
 
-  --ink: #092328;
-  --reverse-ink: #e7f0ec;
-  --muted: #58716c;
-  --primary: #2A835F;
-  --primary-hover: #12544F;
-  --mint: #8BBB92;
-  --mint2: #bfe1c4;
-  --mint-change: #8BBB92;
-  --border: #dce8e0;
+  --bg: #f6f8fa;
+  --ink: #1f2328;
+  --reverse-ink: #f6f8fa;
+  --muted: #656d76;
+  --primary: #1a7f37;
+  --primary-hover: #116329;
+  --mint: #4ac26b;
+  --mint2: #dafbe1;
+  --mint-change: #dafbe1;
+  --border: #d1d9e0;
   --surface: #fff;
-  --surface-hover: #eef5f0;
-  --tab-idle-bg: rgba(9, 35, 40, .05);
-  --shadow: rgba(34, 57, 91, .11);
+  --surface-hover: #f3f4f6;
+  --tab-idle-bg: #f6f8fa;
+  --shadow: rgba(31, 35, 40, .06);
+  --urgent: rgb(183, 0, 0);
+  --urgent-hover: rgb(217, 0, 0);
+  --urgent-pressed: rgb(151, 0, 0);
 
   --warning: #865900;
   --success: #267a45;
 
   /* For dark mode */
-  --dark-bg: #0e1714;
-  --dark-surface: #17231f;
-  --dark-surface-hover: #1d2c27;
-  --dark-surface-code: #111b18;
-  --dark-border: #2c4038;
-  --dark-shadow: rgba(0, 0, 0, .3);
+  --dark-bg: #0d1117;
+  --dark-surface: #161b22;
+  --dark-surface-hover: #21262d;
+  --dark-surface-code: #0d1117;
+  --dark-border: #30363d;
+  --dark-shadow: rgba(1, 4, 9, .3);
 
-  --dark-ink: #e7f0ec;
-  --dark-muted: #a6b7b0;
-  --dark-subtle: #7e928a;
+  --dark-ink: #e6edf3;
+  --dark-muted: #8b949e;
+  --dark-subtle: #6e7681;
 
-  --dark-primary: #63c48a;
-  --dark-primary-hover: #7ed69f;
-  --dark-primary-text: #0b1a14;
-  --dark-mint-glow: rgba(139, 187, 146, 0.14);
-  --dark-reverse-ink: #092328;
+  --dark-primary: #3fb950;
+  --dark-primary-hover: #56d364;
+  --dark-primary-text: #0d1117;
+  --dark-mint-glow: rgba(63, 185, 80, .16);
+  --dark-reverse-ink: #f6f8fa;
 
-  --dark-link: #79a8ff;
-  --dark-error: #ff8a80;
-  --dark-warning: #e6b45c;
-  --dark-success: #63c48a;
+  --dark-link: #3fb950;
+  --dark-error: #f85149;
+  --dark-warning: #d29922;
+  --dark-success: #3fb950;
 }
 
 :root.dark {
@@ -62,7 +76,60 @@
   --primary-hover: var(--dark-primary-hover);
   --surface-hover: var(--dark-surface-hover);
   --tab-idle-bg: rgba(255, 255, 255, .04);
-  --mint2: #12544F;
+  --mint2: #1f3a5f;
+  --mint-change: #13233a;
+  --reverse-ink: var(--dark-reverse-ink);
+}
+
+:root:has(.auth-page) {
+  color: #092328;
+  background: #f4f8f5;
+  --bg: #f4f8f5;
+  --ink: #092328;
+  --reverse-ink: #e7f0ec;
+  --muted: #58716c;
+  --primary: #2a835f;
+  --primary-hover: #12544f;
+  --mint: #8bbb92;
+  --mint2: #bfe1c4;
+  --mint-change: #8bbb92;
+  --border: #dce8e0;
+  --surface: #fff;
+  --surface-hover: #eef5f0;
+  --tab-idle-bg: rgba(9, 35, 40, .05);
+  --shadow: rgba(34, 57, 91, .11);
+  --dark-bg: #0e1714;
+  --dark-surface: #17231f;
+  --dark-surface-hover: #1d2c27;
+  --dark-surface-code: #111b18;
+  --dark-border: #2c4038;
+  --dark-shadow: rgba(0, 0, 0, .3);
+  --dark-ink: #e7f0ec;
+  --dark-muted: #a6b7b0;
+  --dark-subtle: #7e928a;
+  --dark-primary: #63c48a;
+  --dark-primary-hover: #7ed69f;
+  --dark-primary-text: #0b1a14;
+  --dark-mint-glow: rgba(139, 187, 146, .14);
+  --dark-reverse-ink: #092328;
+  --dark-link: #79a8ff;
+  --dark-warning: #e6b45c;
+  --dark-success: #63c48a;
+}
+
+:root.dark:has(.auth-page) {
+  color: var(--dark-ink);
+  background: var(--dark-bg);
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --border: var(--dark-border);
+  --ink: var(--dark-ink);
+  --muted: var(--dark-muted);
+  --primary: var(--dark-primary);
+  --primary-hover: var(--dark-primary-hover);
+  --surface-hover: var(--dark-surface-hover);
+  --tab-idle-bg: rgba(255, 255, 255, .04);
+  --mint2: #12544f;
   --mint-change: #0b3330;
   --reverse-ink: var(--dark-reverse-ink);
 }
@@ -83,16 +150,34 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+:root:has(.auth-page) body {
   background:
     radial-gradient(ellipse at 82% 0%, rgba(139, 187, 146, .2), transparent 34rem),
     #f4f8f5;
+}
+
+:root.dark:has(.auth-page) body {
+  color: var(--dark-ink);
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(99, 196, 138, .09), transparent 34rem),
+    var(--dark-bg);
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
 }
 
 /* Arrow's custom links */
 .link {
     display: inline-block;
     position: relative;
-    color: #50D890;
+    color: var(--primary);
     text-decoration: none;
     transition: all 400ms ease;
 }
@@ -103,7 +188,7 @@ body {
     height: 2px;
     bottom: 0;
     left: 0;
-    background-color: #50D890;
+    background-color: var(--primary);
     visibility: hidden;
     transform: scaleX(0);
     transition: all 0.3s ease-in-out 0s;
@@ -114,12 +199,12 @@ body {
     transform: scaleX(1);
 }
 .link:hover {
-    color: #4F98CA;
+    color: var(--primary-hover);
 }
 
 /* Selection color i.e. color of highlights */
 ::selection {
-    background: rgba(139, 187, 146, .3);
+    background: color-mix(in srgb, var(--primary), transparent 82%);
 }
 
 button {
@@ -144,12 +229,17 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 0 max(6vw, 24px);
-  border-bottom: 1px solid rgba(220, 232, 224, .85);
+  border-bottom: 1px solid var(--border);
   background: rgba(255, 255, 255, .8);
 }
 
 .site-header a {
   color: inherit;
+}
+
+.brand,
+.site-nav > a {
+  text-decoration: none;
 }
 
 .brand {
@@ -164,7 +254,7 @@ button {
   display: flex;
   align-items: center;
   gap: 28px;
-  color: #5b6678;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 600;
 }
@@ -186,12 +276,27 @@ button {
 
 .nav-account summary {
   display: inline-flex;
+  min-height: 40px;
   align-items: center;
   gap: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
   line-height: 1;
-  color: #356dff;
+  color: var(--muted);
   cursor: pointer;
   list-style: none;
+  transition: background-color .16s ease, color .16s ease;
+}
+
+.nav-account summary:hover,
+.nav-account[open] > summary {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.nav-account summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .nav-account summary::-webkit-details-marker {
@@ -203,12 +308,17 @@ button {
   height: 30px;
 }
 
-.nav-account summary > svg {
+.nav-account-chevron {
   width: 15px;
   height: 15px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
+  transition: transform .16s ease;
+}
+
+.nav-account[open] .nav-account-chevron {
+  transform: rotate(180deg);
 }
 
 .nav-unread-dot {
@@ -216,73 +326,139 @@ button {
   height: 8px;
   flex: 0 0 8px;
   border-radius: 50%;
-  background: #356dff;
+  background: var(--primary);
   vertical-align: middle;
 }
 
 .nav-account-menu {
   position: absolute;
   z-index: 20;
-  top: calc(100% + 13px);
+  top: calc(100% + 8px);
   right: 0;
-  display: grid;
-  width: min(450px, calc(100vw - 24px));
-  padding: 0 16px;
-  border: 1px solid #d5d8dc;
-  background: #fff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
-  color: #356dff;
+  display: flex;
+  width: min(320px, calc(100vw - 24px));
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--bigger-radius);
+  background: var(--surface);
+  box-shadow: 0 12px 32px var(--shadow);
+  color: var(--ink);
+  transform-origin: top right;
+}
+
+.nav-account[open] .nav-account-menu {
+  animation: account-menu-in .16s ease-out both;
+}
+
+@keyframes account-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .nav-account-menu > a,
 .nav-account-menu > button {
   display: flex;
-  min-height: 58px;
+  min-height: 44px;
   align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  padding: 12px 4px;
+  gap: 11px;
+  padding: 9px 10px;
   border: 0;
-  border-bottom: 1px solid #e1e3e6;
-  background: #fff;
-  color: #356dff;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
   font: inherit;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   text-align: left;
-}
-
-.nav-account-menu > a:last-child,
-.nav-account-menu > button:last-child {
-  border-bottom: 0;
+  text-decoration: none;
+  transition: background-color .14s ease, color .14s ease;
 }
 
 .nav-account-menu > a:hover,
-.nav-account-menu > button:hover {
-  color: #174bc9;
+.nav-account-menu > button:hover,
+.nav-account-menu > a:focus-visible,
+.nav-account-menu > button:focus-visible {
+  background: var(--surface-hover);
+  color: var(--primary);
+  outline: none;
 }
 
 .nav-account-menu .nav-account-notifications {
-  min-height: 68px;
-  justify-content: space-between;
-  border-bottom-color: #d5d8dc;
-  color: #202a3a;
-  font-size: 17px;
-  font-weight: 650;
+  min-height: 64px;
+  padding: 10px 12px;
+  background: var(--surface-hover);
+  color: var(--ink);
+  font-weight: 400;
 }
 
-.nav-account-notifications > span:first-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.nav-account-menu .nav-account-notifications:hover,
+.nav-account-menu .nav-account-notifications:focus-visible {
+  background: color-mix(in srgb, var(--primary), var(--surface) 92%);
+  color: var(--ink);
 }
 
-.nav-account-notifications > svg {
-  width: 18px;
-  height: 18px;
+.nav-account-menu-icon,
+.nav-account-menu-chevron {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-account-menu-icon {
+  color: var(--muted);
+}
+
+.nav-account-notifications .nav-account-menu-icon {
+  color: var(--primary);
+}
+
+.nav-account-link-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.nav-account-link-copy strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav-account-link-copy small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.nav-account-menu-divider {
+  height: 1px;
+  flex: 0 0 auto;
+  margin: 4px 8px;
+  background: var(--border);
+}
+
+.nav-account-menu .nav-account-signout {
+  color: var(--muted);
+}
+
+.nav-account-menu .nav-account-signout:hover,
+.nav-account-menu .nav-account-signout:focus-visible {
+  color: var(--urgent);
 }
 
 .notification-count {
@@ -302,7 +478,20 @@ button {
 
 .nav-account-notifications > .notification-count {
   flex: 0 0 auto;
-  margin-left: auto;
+  margin-left: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-account[open] .nav-account-menu {
+    animation: none;
+  }
+
+  .nav-account summary,
+  .nav-account-chevron,
+  .nav-account-menu > a,
+  .nav-account-menu > button {
+    transition: none;
+  }
 }
 
 .site-nav .nav-create,
@@ -370,7 +559,7 @@ button {
 }
 
 .new-project-close:hover {
-  background: #f1f3f6;
+  background: var(--surface-hover);
 }
 
 .new-project-close svg {
@@ -412,7 +601,7 @@ button {
 
 .new-project-options button:hover {
   border-color: var(--mint);
-  background: rgba(139, 187, 146, 0.10);
+  background: color-mix(in srgb, var(--primary), transparent 90%);
 }
 
 .new-project-options strong {
@@ -511,5 +700,6 @@ button {
 }
 
 .page-content {
-  min-height: calc(100vh - 72px);
+  flex: 1;
+  min-height: 0;
 }

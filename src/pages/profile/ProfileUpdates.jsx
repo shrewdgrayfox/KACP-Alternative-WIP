@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { supabase } from '../../lib/supabase';
+import MentionText from '../../components/MentionText';
 
 const MAX_UPDATE_LENGTH = 500;
 const PROFILE_UPDATES_PAGE_SIZE = 10;
@@ -126,7 +127,7 @@ export default function ProfileUpdates({
             >
               {posts.map(post => (
                 <li className="profile-update" key={post.id}>
-                  <p>{post.body}</p>
+                  <p><MentionText body={post.body} /></p>
                   <div className="profile-update-meta">
                     <time dateTime={post.created_at}>{new Date(post.created_at).toLocaleString()}</time>
                     {isOwnProfile && (

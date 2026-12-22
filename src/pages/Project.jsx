@@ -458,6 +458,18 @@ export default function Project() {
     setDiscussionActionError('');
 
     try {
+      if (!profile || profile.userId !== session.user.id) {
+        setDiscussionActionError('Could not verify your account status. Please try again.');
+        return;
+      }
+      if (profile.error) {
+        setDiscussionActionError(`Could not verify your account status: ${profile.error}`);
+        return;
+      }
+      if (profile.standing !== 'outstanding') {
+        setDiscussionActionError('Your account is suspended or banned and cannot post right now.');
+        return;
+      }
       const { error: insertError } = await supabase.from('project_comments').insert({
         project_id: project.id,
         author_id: session.user.id,
@@ -1224,7 +1236,7 @@ export default function Project() {
         }}
         spinOffs={{ hasSpinOffData, spinOffData }}
       />
-      {flagFormIsOpen && <FlagForm program={{ ...project }} setFlagFormIsOpen={setFlagFormIsOpen} />}
+      {flagFormIsOpen && <FlagForm target={{ ...project }} targetType='program' setFlagFormIsOpen={setFlagFormIsOpen} />}
     </main>
   );
 }

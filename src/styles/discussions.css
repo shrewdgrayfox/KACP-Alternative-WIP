@@ -23,14 +23,14 @@
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
-  color: #737b88;
+  color: var(--muted);
   font-size: 15px;
   font-weight: 500;
 }
 
 .discussion-tab.is-active {
-  border-bottom-color: #356dff;
-  color: #356dff;
+  border-bottom-color: var(--primary);
+  color: var(--primary);
 }
 
 .discussion-content {
@@ -94,7 +94,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #767a80;
+  color: var(--muted);
   font: inherit;
   font-size: 23px;
   line-height: 1;
@@ -102,8 +102,8 @@
 
 .comment-more-button:hover,
 .comment-more-button[aria-expanded="true"] {
-  background: rgba(53, 109, 255, .1);
-  color: #356dff;
+  background: var(--surface-hover);
+  color: var(--primary);
 }
 
 .comment-more-options {
@@ -135,7 +135,7 @@
 }
 
 .comment-more-options button:hover:not(:disabled) {
-  background: rgba(53, 109, 255, .1);
+  background: var(--surface-hover);
 }
 
 .comment-more-options button:disabled {
@@ -163,8 +163,8 @@
 .comment-composer > .profile-avatar-comment {
   width: 64px;
   height: 64px;
-  border: 2px solid #96999d;
-  background-color: #fff !important;
+  border: 2px solid var(--border);
+  background-color: var(--surface) !important;
 }
 
 .comment-composer-main {
@@ -181,9 +181,10 @@
   width: 100%;
   min-height: 90px;
   padding: 12px 14px;
-  border: 1px solid #b6bbc3;
-  border-radius: 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   outline: none;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-size: 16px;
@@ -192,7 +193,7 @@
 
 .comment-composer textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(53, 109, 255, .16);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary), transparent 84%);
 }
 
 .mention-input {
@@ -216,7 +217,7 @@
   padding: 5px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 8px 22px rgba(23, 35, 54, .14);
 }
 
@@ -234,7 +235,7 @@
 
 .mention-suggestion.is-active,
 .mention-suggestion:hover {
-  background: #f0f4ff;
+  background: var(--surface-hover);
 }
 
 .mention-suggestion .profile-avatar-small {
@@ -244,7 +245,7 @@
 
 .mention-error {
   margin: 5px 0 0;
-  color: #b42318;
+  color: var(--urgent);
   font-size: 12px;
 }
 
@@ -252,7 +253,7 @@
   justify-self: end;
   min-width: 86px;
   margin: 0;
-  border-radius: 5px;
+  border-radius: var(--radius);
   background: var(--primary);
 }
 
@@ -292,7 +293,7 @@
 
 .discussion-error {
   margin: 0 0 14px;
-  color: #b42318;
+  color: var(--urgent);
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -315,7 +316,7 @@
   justify-content: flex-end;
   gap: 12px;
   margin: 24px 0 8px;
-  color: #30343b;
+  color: var(--ink);
   font-size: 15px;
   font-weight: 600;
 }
@@ -323,10 +324,10 @@
 .comments-toolbar select {
   min-width: 205px;
   padding: 11px 38px 11px 14px;
-  border: 1px solid #b6bbc3;
-  border-radius: 5px;
-  background: #fff;
-  color: #30343b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   font-weight: 400;
 }
@@ -366,8 +367,8 @@
 .comment-thread > .profile-avatar-comment {
   width: 64px;
   height: 64px;
-  border: 2px solid #96999d;
-  background-color: #fff !important;
+  border: 2px solid var(--border);
+  background-color: var(--surface) !important;
 }
 
 .comment-thread > .profile-avatar-comment svg {
@@ -389,7 +390,7 @@
 .comment-header a, .comment-author-info-text a {
   display: inline-flex;
   align-items: center;
-  color: #292e36;
+  color: var(--ink);
   font-size: 17px;
   font-weight: 650;
 }
@@ -399,7 +400,7 @@
 }
 
 .comment-header time {
-  color: #82858a;
+  color: var(--muted);
   font-size: 15px;
 }
 
@@ -423,7 +424,7 @@
 }
 
 .comment-body a {
-  color: #285dff;
+  color: var(--primary);
   text-decoration: underline;
 }
 
@@ -441,7 +442,7 @@
   border-radius: 8px;
   padding: 10px;
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
   font: inherit;
   padding: .75rem;
 }
@@ -457,7 +458,7 @@
   margin-top: 0;
 }
 .mention-text {
-  color: #285dff;
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -478,7 +479,7 @@
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 8px 22px rgba(23, 35, 54, .14);
   color: var(--ink);
   font-size: 13px;
@@ -511,14 +512,14 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #767a80;
+  color: var(--muted);
   font: inherit;
   font-size: 14px;
 }
 
 .comment-vote:hover,
 .comment-vote.is-selected {
-  color: #356dff;
+  color: var(--primary);
 }
 
 .comment-vote svg {
@@ -537,21 +538,21 @@
 
 .comment-vote-total {
   margin-left: auto;
-  color: #85888d;
+  color: var(--muted);
 }
 
 .comment-reply-count {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #356dff;
+  color: var(--primary);
   font-size: 14px;
   font-family: inherit;
   cursor: pointer;
 }
 
 .comment-delete {
-  color: #b42318;
+  color: var(--urgent);
 }
 
 .comment-replies {
@@ -564,8 +565,8 @@
 .post-composer > .profile-avatar-comment {
   width: 48px;
   height: 48px;
-  border: 2px solid #96999d;
-  background-color: #fff !important;
+  border: 2px solid var(--border);
+  background-color: var(--surface) !important;
 }
 
 .post-composer-main {
@@ -577,7 +578,7 @@
 }
 
 .post-composer-main > label {
-  color: #353b45;
+  color: var(--ink);
   font-size: 15px;
   font-weight: 500;
 }
@@ -585,10 +586,10 @@
 .post-composer textarea {
   width: 100%;
   min-height: 82px;
-  border: 2px solid #356dff;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #fff;
-  color: #30343b;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   font-size: 15px;
   padding: .75rem;
@@ -609,18 +610,18 @@
   min-width: 92px;
   margin: 0;
   border-radius: var(--radius);
-  background: #356dff;
+  background: var(--primary);
 }
 
 .post-actions .button-primary:hover {
-  background: #2457db;
+  background: var(--primary-hover);
 }
 
 .post-cancel {
   padding: 8px 0;
   border: 0;
   background: transparent;
-  color: #356dff;
+  color: var(--primary);
   font: inherit;
   font-size: 14px;
   font-weight: 600;

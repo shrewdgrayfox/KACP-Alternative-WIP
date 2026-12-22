@@ -1,7 +1,7 @@
 .editor-page {
   min-height: calc(100vh - 72px);
   padding: 18px max(3vw, 20px) 28px;
-  background: #fff;
+  background: var(--bg);
 }
 
 .editor-workspace {
@@ -15,7 +15,7 @@
 .editor-preview-panel {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #d5d8dc;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: none;
@@ -44,7 +44,7 @@
 
 .editor-title-input:focus {
   border-color: var(--mint);
-  box-shadow: 0 0 0 3px rgba(139, 187, 146, .2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary), transparent 80%);
 }
 
 .editor-actions {
@@ -65,7 +65,7 @@
 
 .editor-save-error {
   margin: 0 14px 10px;
-  color: #b42318;
+  color: var(--urgent);
   font-size: 12px;
 }
 

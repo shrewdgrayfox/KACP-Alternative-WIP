@@ -17,8 +17,8 @@
 
 .notifications-card {
   overflow: hidden;
-  border: 1px solid #d5d8dc;
-  border-radius: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--bigger-radius);
   background: var(--surface);
 }
 
@@ -28,13 +28,13 @@
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
-  border-bottom: 1px solid #d5d8dc;
+  border-bottom: 1px solid var(--border);
 }
 
 .notifications-heading h1,
 .notifications-empty h1 {
   margin: 0;
-  color: #17243b;
+  color: var(--ink);
   font-size: 20px;
   font-weight: 650;
   text-align: center;
@@ -46,10 +46,11 @@
   height: 34px;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 0px ;
   border: 0;
   background: transparent;
-  color: #222b38;
+  color: var(--ink);
+  border-radius: 100px;
 }
 
 .notifications-back svg {
@@ -60,16 +61,25 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+  margin-left: -2px;
+}
+.notifications-back:hover {
+  background: var(--surface-hover);
 }
 
 .notifications-mark-all {
   justify-self: end;
   border: 0;
   background: transparent;
-  color: #356dff;
+  color: var(--primary);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 100px;
+}
+.notifications-mark-all:hover {
+  background: var(--surface-hover);
 }
 
 .notification-list {
@@ -82,7 +92,7 @@
 
 .notification-item {
   position: relative;
-  border-bottom: 1px solid #e1e3e6;
+  border-bottom: 1px solid var(--border);
 }
 
 .notification-item:last-child {
@@ -90,8 +100,13 @@
 }
 
 .notification-item.is-unread {
-  background: #f6f8fb;
+  background: var(--surface-hover);
 }
+.notification-item:hover {
+  background: var(--surface-hover);
+  transition: background 0.1s ease-in-out;
+}
+
 
 .notification-open {
   display: flex;
@@ -101,7 +116,7 @@
   padding: 17px 18px;
   border: 0;
   background: transparent;
-  color: #30343b;
+  color: var(--ink);
   text-align: left;
 }
 
@@ -125,14 +140,14 @@
 .notification-excerpt {
   display: -webkit-box;
   overflow: hidden;
-  color: #30343b;
+  color: var(--muted);
   font-size: 13px;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
 .notification-copy time {
-  color: #7a7f87;
+  color: var(--muted);
   font-size: 13px;
 }
 

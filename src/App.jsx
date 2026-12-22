@@ -1,5 +1,4 @@
-
-import { HashRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
+import { HashRouter, createHashRouter, RouterProvider, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth, signIn, signOut } from './lib/AuthContext';
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from './lib/supabase';
@@ -27,7 +26,7 @@ export function useProfileStatus(userId) {
         if (!userId) return () => { active = false; };
 
         supabase.from('profiles')
-            .select('id,username,bio,avatar_url,project_moderators(role)')
+            .select('id,username,bio,avatar_url,standing,project_moderators(role)')
             .eq('id', userId)
             .maybeSingle()
             .then(({ data, error }) => {
@@ -38,6 +37,7 @@ export function useProfileStatus(userId) {
                         bio: data?.bio ?? '',
                         avatarUrl: data?.avatar_url ?? '',
                         avatar_url: data?.avatar_url ?? '',
+                        standing: data?.standing ?? null,
                         project_moderators: data?.project_moderators ?? [],
                         error: error?.message ?? ''
                     });
@@ -51,6 +51,7 @@ export function useProfileStatus(userId) {
                         bio: '',
                         avatarUrl: '',
                         avatar_url: '',
+                        standing: null,
                         project_moderators: [],
                         error: error instanceof Error ? error.message : String(error)
                     });
@@ -70,6 +71,7 @@ function Nav() {
   const userId = session?.user.id;
   const location = useLocation();
   const [newMenuOpen, setNewMenuOpen] = useState(false);
+  const [isModerator, setIsModerator] = useState(false);
   const accountMenuRef = useRef(null);
   const notificationBackground = location.pathname === '/notifications'
     ? location.state?.backgroundLocation ??
@@ -87,6 +89,18 @@ function Nav() {
   useEffect(() => {
     let active = true;
     if (!userId) return () => { active = false; };
+
+    supabase.rpc('is_project_moderator')
+      .then(({ data, error: queryError }) => {
+        if (!active) return;
+        setIsModerator(data === true);
+      })
+      .catch(checkError => {
+        if (active) {
+          setIsModerator(false);
+        }
+      });
+
 
     function loadUnreadCount() {
       supabase.from('project_notifications')
@@ -131,13 +145,22 @@ function Nav() {
   useEffect(() => {
     function closeAccountMenu(event) {
       const menu = accountMenuRef.current;
-      if (menu?.open && !menu.contains(event.target)) {
+      if (!menu?.open) return;
+
+      if (event.type === 'keydown' && event.key === 'Escape') {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      } else if (event.type === 'pointerdown' && !menu.contains(event.target)) {
         menu.open = false;
       }
     }
 
     document.addEventListener('pointerdown', closeAccountMenu);
-    return () => document.removeEventListener('pointerdown', closeAccountMenu);
+    document.addEventListener('keydown', closeAccountMenu);
+    return () => {
+      document.removeEventListener('pointerdown', closeAccountMenu);
+      document.removeEventListener('keydown', closeAccountMenu);
+    };
   }, []);
 
   return (
@@ -148,6 +171,7 @@ function Nav() {
           className={`site-nav${mobileMenuOpen ? ' is-open' : ''}`}
           aria-label="Main navigation">
           
+          {isModerator && <Link to='/mod-center'>Mod Center</Link>}
           <Link to="/">Browse</Link>
           {session && (
             <button
@@ -163,16 +187,16 @@ function Nav() {
 
           {session && <details className="nav-account" ref={accountMenuRef}>
                 <summary
-                  aria-label="Open account menu"
+                  aria-label="Account menu"
                   title={profileStatus?.error || undefined}
                 >
                   <ProfileAvatar
                     avatarUrl={profileStatus?.avatarUrl}
                     size="small"
                   />
-                  <span>{communityUsername}</span>
+                  <span className="nav-account-name">{communityUsername}</span>
                   {userId && unreadCount > 0 && <span className="nav-unread-dot" aria-hidden="true" />}
-                  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" /></svg>
+                  <svg className="nav-account-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" /></svg>
                 </summary>
                 <div className="nav-account-menu">
                   <Link
@@ -184,26 +208,57 @@ function Nav() {
                     state={{ backgroundLocation: notificationBackground }}
                     onClick={event => { event.currentTarget.closest('details').open = false; }}
                   >
-                    <span>
-                      Notifications
-                      {notificationError && <span className="notification-count" title={notificationError}>!</span>}
+                    <svg className="nav-account-menu-icon" aria-hidden="true" viewBox="0 0 20 20">
+                      <path d="M15.5 8a5.5 5.5 0 0 0-11 0c0 6-2 6-2 7.5h15C17.5 14 15.5 14 15.5 8ZM8 18h4" />
+                    </svg>
+                    <span className="nav-account-link-copy">
+                      <strong>Notifications</strong>
+                      <small>{notificationError
+                        ? 'Unread count unavailable'
+                        : unreadCount
+                          ? `${unreadCount} unread notification${unreadCount === 1 ? '' : 's'}`
+                          : 'No new notifications'}</small>
                     </span>
+                    {notificationError && <span className="notification-count" title={notificationError}>!</span>}
                     {userId && unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}
-                    <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m5 3 5 5-5 5" /></svg>
+                    <svg className="nav-account-menu-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m5 3 5 5-5 5" /></svg>
                   </Link>
                   <Link
+                    className="nav-account-menu-item"
                     to={`/profile/${session.user.id}`}
                     onClick={event => { event.currentTarget.closest('details').open = false; }}
                   >
-                    Profile
+                    <svg className="nav-account-menu-icon" aria-hidden="true" viewBox="0 0 20 20">
+                      <circle cx="10" cy="6.5" r="3.2" />
+                      <path d="M3.5 17a6.5 6.5 0 0 1 13 0" />
+                    </svg>
+                    <span>Profile</span>
                   </Link>
                   <Link
+                    className="nav-account-menu-item"
                     to="/profile/edit"
                     onClick={event => { event.currentTarget.closest('details').open = false; }}
                   >
-                    Settings
+                    <svg className="nav-account-menu-icon" aria-hidden="true" viewBox="0 0 20 20">
+                      <path d="M8.2 2.5h3.6l.5 2a6 6 0 0 1 1.3.8l1.9-.7 1.8 3.1-1.5 1.4a6 6 0 0 1 0 1.7l1.5 1.4-1.8 3.1-1.9-.7a6 6 0 0 1-1.3.8l-.5 2H8.2l-.5-2a6 6 0 0 1-1.3-.8l-1.9.7-1.8-3.1 1.5-1.4a6 6 0 0 1 0-1.7L2.7 7.7l1.8-3.1 1.9.7a6 6 0 0 1 1.3-.8l.5-2Z" />
+                      <circle cx="10" cy="10" r="2.1" />
+                    </svg>
+                    <span>Settings</span>
                   </Link>
-                  <button className="nav-auth" onClick={signOut}>Sign out</button>
+                  <div className="nav-account-menu-divider" />
+                  <button
+                    className="nav-account-menu-item nav-account-signout"
+                    type="button"
+                    onClick={event => {
+                      event.currentTarget.closest('details').open = false;
+                      signOut();
+                    }}
+                  >
+                    <svg className="nav-account-menu-icon" aria-hidden="true" viewBox="0 0 20 20">
+                      <path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M11 6l4 4-4 4m4-4H7" />
+                    </svg>
+                    <span>Sign out</span>
+                  </button>
                 </div>
               </details>
           }
@@ -295,44 +350,35 @@ function Nav() {
 
 function Footer() {
   return (
-    <div>
-      <svg id="footer-svg" viewBox="0 0 500 25" preserveAspectRatio="none">
-        <polygon points="0,25 500,25 500,0" fill="black" />
-      </svg>
-
-      <footer className="site-footer">
-        <div id="footer-flexbox">
-          <p>
-            <strong>CloverCode</strong> — Open-source community coding platform (
-            <a
-              href="https://opensource.org/license/mit"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-            >
-              MIT License
-            </a>).
-          </p>
-
-          <p>
-            <a
-              href="https://github.com/Arrow-programming/KACP-Alternative-WIP"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-            >
-              GitHub
-            </a>
-          </p>
-
-          <p className="footer-disclaimer">
-            Independent community project. Not affiliated with or endorsed by Khan Academy.
-          </p>
-        </div>
-
-        <hr id="footer-hr" />
-      </footer>
-    </div>
+    <footer className="site-footer">
+      <div id="footer-flexbox">
+        <p className="footer-brand">
+          <strong>CloverCode</strong>
+          <span>Open-source community coding platform</span>
+        </p>
+        <nav className="footer-links" aria-label="Footer">
+          <a
+            href="https://opensource.org/license/mit"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-link"
+          >
+            MIT License
+          </a>
+          <a
+            href="https://github.com/Arrow-programming/KACP-Alternative-WIP"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-link"
+          >
+            GitHub
+          </a>
+        </nav>
+        <p className="footer-disclaimer">
+          Independent community project. Not affiliated with or endorsed by Khan Academy.
+        </p>
+      </div>
+    </footer>
   );
 }
 
@@ -373,12 +419,12 @@ function AppContent() {
   );
 }
 
+const router = createHashRouter([{ path: '*', element: <AppContent /> }]);
+
 export default function App() {
   return (
     <AuthProvider>
-      <HashRouter>
-        <AppContent />
-      </HashRouter>
+      <RouterProvider router={router} />
     </AuthProvider>
   );
 }

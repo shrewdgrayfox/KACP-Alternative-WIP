@@ -324,7 +324,7 @@ export default function Comment({
         )}
         {!isForm && editingCommentId !== comment?.id &&
           <div>
-            <p className="comment-body"><MentionText body="" />{ parseFormatting(comment.body) }  </p>
+            <p className="comment-body"><MentionText body={comment.body} format={parseFormatting} /></p>
             <div className="comment-actions">
               {level < 5 && <button className="comment-action" onClick={() => onReply(rootComment)}>Comment</button>}
               {comment.replies?.length > 0 && (

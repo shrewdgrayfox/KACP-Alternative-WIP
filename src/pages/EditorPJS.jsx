@@ -103,7 +103,6 @@ export const EditorPJS = () => {
             const thumbnail = await previewRef.current?.captureThumbnail();
             if (!thumbnail)
                 throw new Error("Could not capture the project preview.");
-
             const { data, error } = await supabase
                 .from("projects")
                 .insert({
